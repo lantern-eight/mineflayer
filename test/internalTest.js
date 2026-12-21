@@ -1169,6 +1169,31 @@ for (const supportedVersion of mineflayer.testedVersions) {
     })
 
     describe('entities', () => {
+      it('effects end with a respawn', (done) => {
+        const loginPacket = bot.test.generateLoginPacket()
+        server.on('playerJoin', async (client) => {
+          await bot.test.pluginsLoaded
+          bot.once('entityEffect', (entity) => {
+            assert.strictEqual(entity, bot.entity)
+            assert.ok(bot.entity.effects[3])
+            bot.once('respawn', () => {
+              assert.deepStrictEqual(bot.entity.effects, {})
+              done()
+            })
+            client.write('respawn', bot.test.generateRespawnPacket())
+          })
+          client.write('login', loginPacket)
+          client.write('entity_effect', {
+            entityId: loginPacket.entityId,
+            effectId: 3,
+            amplifier: 1,
+            duration: 600,
+            hideParticles: false,
+            flags: 0
+          })
+        })
+      })
+
       it('entity id changes on login', (done) => {
         const loginPacket = bot.test.generateLoginPacket()
         server.on('playerJoin', (client) => {
