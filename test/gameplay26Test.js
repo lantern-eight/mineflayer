@@ -70,6 +70,28 @@ describe('26.4 gameplay packets', () => {
     assert.deepEqual(swung, [entity, { hand: 'main_hand', type: 'none', duration: 6 }])
   })
 
+  for (const version of ['1.21.4', '26.3', '26.4']) {
+    it(`reports one wake for a player leaving a bed on ${version}`, () => {
+      const bot = createBot(version)
+      require('../lib/plugins/entities')(bot)
+      const id = 7
+      const type = bot.registry.entitiesByName.villager.id
+      bot._client.emit('spawn_entity', { entityId: id, type, x: 0, y: 64, z: 0, yaw: 0, pitch: 0 })
+      const pose = bot.registry.entitiesByName.villager.metadataKeys.indexOf('pose')
+      let wakes = 0
+      bot.on('entityWake', () => wakes++)
+      bot._client.emit('entity_metadata', { entityId: id, metadata: [{ key: pose, type: 'pose', value: 2 }] })
+      // The server sends the wake-up animation, then the pose going back to standing.
+      bot._client.emit('animation', { entityId: id, animation: bot.protocolVersion >= 777 ? 0 : 2 })
+      bot._client.emit('entity_metadata', { entityId: id, metadata: [{ key: pose, type: 'pose', value: 0 }] })
+      assert.equal(wakes, 1)
+      // A server that sends no animation still wakes the sleeper by its pose.
+      bot._client.emit('entity_metadata', { entityId: id, metadata: [{ key: pose, type: 'pose', value: 2 }] })
+      bot._client.emit('entity_metadata', { entityId: id, metadata: [{ key: pose, type: 'pose', value: 0 }] })
+      assert.equal(wakes, 2)
+    })
+  }
+
   it('sends spectator actions for an entity or an empty swing', async () => {
     const bot = createBot()
     bot.game = { gameMode: 'spectator' }
