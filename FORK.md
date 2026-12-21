@@ -94,6 +94,7 @@ each from its own `bedrock-fix/*` branch here. All are open, but for the last ro
 |---|---|---|
 | `v4.39.0-int.1` | 2026-12-20 | First tag of `integration`: replaces `pc26_3-combined` (Java, `5195f6a`) and `bedrock-combined` (Bedrock, `27682eb`) in one, and takes in #32 from Mindcraft's patch. Java gains the adapter (Bedrock-only code); Bedrock gains #4257 and #4262 |
 | `v4.39.0-int.2` | 2026-12-21 | Bedrock placement clicked again when a pickup changes the held stack (`bedrock-fix/place-again-as-stack-changes`). Nothing else: cut from `v4.39.0-int.1`, before the 26.4 work |
+| `v4.39.0-int.3` | 2026-12-21 | Minecraft 26.4: #4263 (which holds #4261) and our three fixes on it, `fix/264-swing-hand-name`, `fix/264-wake-once` and `fix/264-internal-tests`, on top of `v4.39.0-int.2`. It changes 26.3 too: a hit's knock-back is applied (velocities were read 8000 times too small), a teleport is answered by `teleport_confirm` alone, and a use or a placement is not followed by a swing |
 
 ## Working Here
 
