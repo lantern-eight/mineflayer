@@ -61,6 +61,13 @@ describe('26.4 gameplay packets', () => {
     bot.on('entitySwingArm', (...args) => { swung = args })
     bot._client.emit('swing_animation', { entityId: id, hand: 1, animationType: 2, duration: 12 })
     assert.deepEqual(swung, [entity, { hand: 'off_hand', type: 'stab', duration: 12 }])
+    // 26.4's protocol data names the hand; 26.3's gives its number.
+    bot._client.emit('swing_animation', { entityId: id, hand: 'main_hand', animationType: 1, duration: 6 })
+    assert.deepEqual(swung, [entity, { hand: 'main_hand', type: 'whack', duration: 6 }])
+    bot._client.emit('swing_animation', { entityId: id, hand: 'off_hand', animationType: 0, duration: 6 })
+    assert.deepEqual(swung, [entity, { hand: 'off_hand', type: 'none', duration: 6 }])
+    bot._client.emit('swing_animation', { entityId: id, hand: 0, animationType: 0, duration: 6 })
+    assert.deepEqual(swung, [entity, { hand: 'main_hand', type: 'none', duration: 6 }])
   })
 
   it('sends spectator actions for an entity or an empty swing', async () => {
