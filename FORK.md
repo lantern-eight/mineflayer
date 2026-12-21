@@ -34,7 +34,7 @@ little on the Java side (it moves chat patterns and skin parsing into shared fil
 | The internal tests expect what #4263 does: from 26.3 a teleport answered by `teleport_confirm` alone and no swing after a use, and from 1.21.2 a teleport's velocity applied (the tests now send one) | Our fix `fix/264-internal-tests`, cut from `integration`: #4263 leaves `test/internalTest.js` untouched, and ours has the 26.3 cases | Not offered yet: it belongs on [#4263](https://github.com/PrismarineJS/mineflayer/pull/4263) | Java | #4263 updates the tests, or a release does |
 | A respawn drops the bot's effects; the server sends again only the ones the player keeps | Our fix `fix/effects-end-on-respawn` | [#4262](https://github.com/PrismarineJS/mineflayer/pull/4262) open | both | A release has #4262 |
 | The Bedrock Edition adapter: `createBot({ edition: 'bedrock' })` runs the same bot API over bedrock-protocol | Pix3lPirat3's `feat/bedrock-edition-adapter`, merged at its head `b24015a` | Not a pull request yet: [#4145](https://github.com/PrismarineJS/mineflayer/issues/4145) (issue, open) plans it in slices | Bedrock | mineflayer releases the adapter |
-| Our fixes to the adapter, #1 to #32, and one not offered yet | `bedrock-fix/*`, table below | Pull requests to Pix3lPirat3's branch, all open; the placement fix is not offered yet | Bedrock | Each is merged into the adapter, and the adapter into a release |
+| Our fixes to the adapter, #1 to #32, and two not offered yet | `bedrock-fix/*`, table below | Pull requests to Pix3lPirat3's branch, all open; the placement fix and the sneaking fix are not offered yet | Bedrock | Each is merged into the adapter, and the adapter into a release |
 
 Not here, on purpose: our [#4231](https://github.com/PrismarineJS/mineflayer/pull/4231) (`_syncWindow` waits
 for its own answer, `fix/sync-window-last-copy`) and [#4232](https://github.com/PrismarineJS/mineflayer/pull/4232)
@@ -49,7 +49,7 @@ Mindcraft-CE's, made for its own use, and stay there.
 ### Fixes to the Bedrock Adapter
 
 Pull requests to [Pix3lPirat3/mineflayer](https://github.com/Pix3lPirat3/mineflayer) `feat/bedrock-edition-adapter`,
-each from its own `bedrock-fix/*` branch here. All are open, but for the last row, which is not offered yet. #1 to #31 were committed onto the old
+each from its own `bedrock-fix/*` branch here. All are open, but for the last two rows, which are not offered yet. #1 to #31 were committed onto the old
 `bedrock-combined` line with the same change as their branch; #32 came in by merge, with #27 to #29 under it.
 
 | PR | Branch | Fix |
@@ -87,6 +87,7 @@ each from its own `bedrock-fix/*` branch here. All are open, but for the last ro
 | [#31](https://github.com/Pix3lPirat3/mineflayer/pull/31) | `drop-chunks-outside-publisher` | Chunks outside the server's publisher area are unloaded, so a place the bot comes back to isn't read as it was left |
 | [#32](https://github.com/Pix3lPirat3/mineflayer/pull/32) | `dig-pace-per-tick` | A dig counts its break a tick at a time, at the speed the bot has in each tick, as the game's client does. Builds on #29. Until this fork's first tag, Mindcraft carried it in its patch |
 | not offered yet | `place-again-as-stack-changes` | A placement the server refuses while a pickup is changing the held stack (its count sent with the click was behind the server's) is clicked again, once the stack has stood still and the body is clear of the cell, twice at most. A new plugin of the adapter's, `bedrock_plugins/place_again.js`, over the shared `placeBlock`; Java's placement only gains a `refused` mark on its error. Came in by merge |
+| not offered yet | `position-while-sneaking` | A sneaking player's position is read from a packet, and sent in one, at the feet + 1.62, as the server has it, not at the 1.27 its eyes come down to. The bot was lifted 0.35 by each of the server's answers, about one every 16 ticks of sneaking, and walked off the edges it sneaked at. Builds on #30 |
 
 ## Releases
 
