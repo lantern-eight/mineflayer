@@ -30,7 +30,7 @@ little on the Java side (it moves chat patterns and skin parsing into shared fil
 | A dig finishes when its block turns into water (ice over water, a waterlogged block), not only air, instead of being aborted after five seconds | Our fix `fix/dig-done-when-block-changes`. The code here equals the PR's head `01f2d61`; the PR has since only reworded a comment and made the external test wait for the ice to come back first | [#4257](https://github.com/PrismarineJS/mineflayer/pull/4257) open | Java | A release has #4257 |
 | A respawn drops the bot's effects; the server sends again only the ones the player keeps | Our fix `fix/effects-end-on-respawn` | [#4262](https://github.com/PrismarineJS/mineflayer/pull/4262) open | both | A release has #4262 |
 | The Bedrock Edition adapter: `createBot({ edition: 'bedrock' })` runs the same bot API over bedrock-protocol | Pix3lPirat3's `feat/bedrock-edition-adapter`, merged at its head `b24015a` | Not a pull request yet: [#4145](https://github.com/PrismarineJS/mineflayer/issues/4145) (issue, open) plans it in slices | Bedrock | mineflayer releases the adapter |
-| Our fixes to the adapter, #1 to #32 | `bedrock-fix/*`, table below | Pull requests to Pix3lPirat3's branch, all open | Bedrock | Each is merged into the adapter, and the adapter into a release |
+| Our fixes to the adapter, #1 to #32, and one not offered yet | `bedrock-fix/*`, table below | Pull requests to Pix3lPirat3's branch, all open; the placement fix is not offered yet | Bedrock | Each is merged into the adapter, and the adapter into a release |
 
 Not here, on purpose: our [#4231](https://github.com/PrismarineJS/mineflayer/pull/4231) (`_syncWindow` waits
 for its own answer, `fix/sync-window-last-copy`) and [#4232](https://github.com/PrismarineJS/mineflayer/pull/4232)
@@ -45,7 +45,7 @@ Mindcraft-CE's, made for its own use, and stay there.
 ### Fixes to the Bedrock Adapter
 
 Pull requests to [Pix3lPirat3/mineflayer](https://github.com/Pix3lPirat3/mineflayer) `feat/bedrock-edition-adapter`,
-each from its own `bedrock-fix/*` branch here. All are open. #1 to #31 were committed onto the old
+each from its own `bedrock-fix/*` branch here. All are open, but for the last row, which is not offered yet. #1 to #31 were committed onto the old
 `bedrock-combined` line with the same change as their branch; #32 came in by merge, with #27 to #29 under it.
 
 | PR | Branch | Fix |
@@ -82,12 +82,14 @@ each from its own `bedrock-fix/*` branch here. All are open. #1 to #31 were comm
 | [#30](https://github.com/Pix3lPirat3/mineflayer/pull/30) | `sprint-ends-with-forward` | Letting go of sprint while walking on ends the sprint on the server, by letting go of forward for one tick, as a player does. Builds on #23 |
 | [#31](https://github.com/Pix3lPirat3/mineflayer/pull/31) | `drop-chunks-outside-publisher` | Chunks outside the server's publisher area are unloaded, so a place the bot comes back to isn't read as it was left |
 | [#32](https://github.com/Pix3lPirat3/mineflayer/pull/32) | `dig-pace-per-tick` | A dig counts its break a tick at a time, at the speed the bot has in each tick, as the game's client does. Builds on #29. Until this fork's first tag, Mindcraft carried it in its patch |
+| not offered yet | `place-again-as-stack-changes` | A placement the server refuses while a pickup is changing the held stack (its count sent with the click was behind the server's) is clicked again, once the stack has stood still and the body is clear of the cell, twice at most. A new plugin of the adapter's, `bedrock_plugins/place_again.js`, over the shared `placeBlock`; Java's placement only gains a `refused` mark on its error. Came in by merge |
 
 ## Releases
 
 | Tag | Date | What changed |
 |---|---|---|
 | `v4.39.0-int.1` | 2026-12-20 | First tag of `integration`: replaces `pc26_3-combined` (Java, `5195f6a`) and `bedrock-combined` (Bedrock, `27682eb`) in one, and takes in #32 from Mindcraft's patch. Java gains the adapter (Bedrock-only code); Bedrock gains #4257 and #4262 |
+| `v4.39.0-int.2` | 2026-12-21 | Bedrock placement clicked again when a pickup changes the held stack (`bedrock-fix/place-again-as-stack-changes`). Nothing else: cut from `v4.39.0-int.1`, before the 26.4 work |
 
 ## Working Here
 
