@@ -1,0 +1,120 @@
+# This Fork
+
+`lantern-eight/mineflayer` is a fork of [PrismarineJS/mineflayer](https://github.com/PrismarineJS/mineflayer)
+kept for the [Mindcraft-CE Fair-Play Integration Fork](https://github.com/lantern-eight/mindcraft-ce), a
+Minecraft AI player for Java and Bedrock Edition. It carries work that isn't in an upstream release yet:
+Minecraft 26.3, Pix3lPirat3's Bedrock Edition adapter, our fixes to that adapter, and a few fixes of our own.
+Mindcraft installs it from a tag of the `integration` branch.
+
+It is built on upstream `master` at `5a252e6` (release 4.39.0 and the fixes after it), because that is where
+suisarbre's 26.3 pull request starts, and the Bedrock adapter is merged on top of that. Release 4.39.1
+(`34bcfd2`, one team fix) came out after, and is not merged yet. Both editions run on the same code: the
+edition picks its plugins (`lib/plugins` for Java, `lib/bedrock_plugins` for Bedrock), and the adapter changes
+little on the Java side (it moves chat patterns and skin parsing into shared files).
+
+## Branches
+
+| Branch | What it is |
+|---|---|
+| `master` | Upstream's `master`, exactly. Never committed to |
+| `integration` | Upstream plus everything below, for both editions. Mindcraft pins its tags. Changes come in by merge only |
+| `fix/<name>` | One fix of ours, cut from upstream `master`, offered upstream as a pull request |
+| `bedrock-fix/<name>` | One fix to Pix3lPirat3's `feat/bedrock-edition-adapter`, cut from it, offered to it as a pull request there. Some build on another (the table says which) |
+
+## Changes on `integration`
+
+| Change | From | Upstream | Edition | Leaves when |
+|---|---|---|---|---|
+| Minecraft 26.3: the generated protocol update, plus the teleport answer, the stepped entity-move shape, the shifted player-action ids and no doubled position packet on a teleport tick | @suisarbre's PR, head `ad4af12`, which combines `master` with [#4124](https://github.com/PrismarineJS/mineflayer/pull/4124) (the `pc26_3` update), [#4125](https://github.com/PrismarineJS/mineflayer/pull/4125), [#4144](https://github.com/PrismarineJS/mineflayer/pull/4144), [#4146](https://github.com/PrismarineJS/mineflayer/pull/4146) (@DallasCarraher) and [#4194](https://github.com/PrismarineJS/mineflayer/pull/4194) (@GerwinVerkerk), and adds its own punch, wake, teleport and particle fixes | [#4206](https://github.com/PrismarineJS/mineflayer/pull/4206) open; the five it combines are open too | Java | A release has 26.3 |
+| Each window keeps its own `stateId`, `closeWindow(null)` does nothing instead of throwing, and a respawn closes the open window, as the vanilla client does | @u9g's PR, three commits (same content as head `2ccfe85`) | [#4103](https://github.com/PrismarineJS/mineflayer/pull/4103) open | both | A release has #4103 |
+| A dig finishes when its block turns into water (ice over water, a waterlogged block), not only air, instead of being aborted after five seconds | Our fix `fix/dig-done-when-block-changes`. The code here equals the PR's head `01f2d61`; the PR has since only reworded a comment and made the external test wait for the ice to come back first | [#4257](https://github.com/PrismarineJS/mineflayer/pull/4257) open | Java | A release has #4257 |
+| A respawn drops the bot's effects; the server sends again only the ones the player keeps | Our fix `fix/effects-end-on-respawn` | [#4262](https://github.com/PrismarineJS/mineflayer/pull/4262) open | both | A release has #4262 |
+| The Bedrock Edition adapter: `createBot({ edition: 'bedrock' })` runs the same bot API over bedrock-protocol | Pix3lPirat3's `feat/bedrock-edition-adapter`, merged at its head `b24015a` | Not a pull request yet: [#4145](https://github.com/PrismarineJS/mineflayer/issues/4145) (issue, open) plans it in slices | Bedrock | mineflayer releases the adapter |
+| Our fixes to the adapter, #1 to #32 | `bedrock-fix/*`, table below | Pull requests to Pix3lPirat3's branch, all open | Bedrock | Each is merged into the adapter, and the adapter into a release |
+
+Not here, on purpose: our [#4231](https://github.com/PrismarineJS/mineflayer/pull/4231) (`_syncWindow` waits
+for its own answer, `fix/sync-window-last-copy`) and [#4232](https://github.com/PrismarineJS/mineflayer/pull/4232)
+(`moveSlotItem` checks the open window's cursor, `fix/move-slot-item-cursor`), both open. Mindcraft's chest
+sorting works around both itself, so neither has been needed on a pin. Also not here:
+[#4259](https://github.com/PrismarineJS/mineflayer/pull/4259) (`fix/example-op-on-retry`, open), which only
+lets a retried external test pass, and changes nothing the bot runs.
+
+Mindcraft also patches this library at install (`patches/mineflayer+4.39.0.patch`). Those hunks are
+Mindcraft-CE's, made for its own use, and stay there.
+
+### Fixes to the Bedrock Adapter
+
+Pull requests to [Pix3lPirat3/mineflayer](https://github.com/Pix3lPirat3/mineflayer) `feat/bedrock-edition-adapter`,
+each from its own `bedrock-fix/*` branch here. All are open. #1 to #31 were committed onto the old
+`bedrock-combined` line with the same change as their branch; #32 came in by merge, with #27 to #29 under it.
+
+| PR | Branch | Fix |
+|---|---|---|
+| [#1](https://github.com/Pix3lPirat3/mineflayer/pull/1) | `crafted-stack-id` | `bot.craft` keeps the server's stack id on the crafted item |
+| [#2](https://github.com/Pix3lPirat3/mineflayer/pull/2) | `withdrawn-stack-id` | `bot.withdraw` keeps the server's stack id on an item taken into an empty slot |
+| [#3](https://github.com/Pix3lPirat3/mineflayer/pull/3) | `click-current-block` | Clicks use the block the world holds now, not the caller's stale copy |
+| [#4](https://github.com/Pix3lPirat3/mineflayer/pull/4) | `dig-lets-go` | `bot.dig` lets go of a block once it's broken |
+| [#5](https://github.com/Pix3lPirat3/mineflayer/pull/5) | `correction-when-still` | A bot that isn't steering takes the server's corrections to its position |
+| [#6](https://github.com/Pix3lPirat3/mineflayer/pull/6) | `bucket-on-block` | A bucket clicks the liquid or block in view, not the air |
+| [#7](https://github.com/Pix3lPirat3/mineflayer/pull/7) | `catch-up-after-stall` | At most two ticks of movement made up after the bot stalls (replaced by #23) |
+| [#8](https://github.com/Pix3lPirat3/mineflayer/pull/8) | `barrel-slot-names` | A barrel's and a shulker box's slots are named by their own container id |
+| [#9](https://github.com/Pix3lPirat3/mineflayer/pull/9) | `barrel-reopen` | A barrel reopened just after closing waits until it shows shut |
+| [#10](https://github.com/Pix3lPirat3/mineflayer/pull/10) | `move-every-tick` | `move` fires every tick the bot moved or turned |
+| [#11](https://github.com/Pix3lPirat3/mineflayer/pull/11) | `trade-window` | `openVillager` never hands back an earlier villager's trade window, and its `close()` works |
+| [#12](https://github.com/Pix3lPirat3/mineflayer/pull/12) | `results-deprecated-byte` | Trading and the work stations send the result type their game version expects |
+| [#13](https://github.com/Pix3lPirat3/mineflayer/pull/13) | `move-across-stacks` | `withdraw` and `deposit` move an amount across stacks, as on Java |
+| [#14](https://github.com/Pix3lPirat3/mineflayer/pull/14) | `load-biomes` | A chunk's biomes are read when its blocks come by subchunk request |
+| [#15](https://github.com/Pix3lPirat3/mineflayer/pull/15) | `loom-one-dye` | A loom puts in only the one dye a pattern uses |
+| [#16](https://github.com/Pix3lPirat3/mineflayer/pull/16) | `consume-like-client` | `consume()` eats the way the game's client does |
+| [#17](https://github.com/Pix3lPirat3/mineflayer/pull/17) | `clear-keys-through-setter` | `clearControlStates()` lets go of each key through `setControlState()`, as on Java |
+| [#18](https://github.com/Pix3lPirat3/mineflayer/pull/18) | `toss-from-main-inventory` | A drop from the main inventory opens the inventory screen for it, so an item just taken out of a chest can be thrown |
+| [#19](https://github.com/Pix3lPirat3/mineflayer/pull/19) | `recipes-count-every-ingredient` | `recipesFor` counts every ingredient against what the bot holds |
+| [#20](https://github.com/Pix3lPirat3/mineflayer/pull/20) | `craft-closes-screen` | `craft` closes the screen it opened |
+| [#21](https://github.com/Pix3lPirat3/mineflayer/pull/21) | `click-moves-name-barrel-slots` | A whole stack clicked into or out of a barrel or a shulker box names their slots as #8 does |
+| [#22](https://github.com/Pix3lPirat3/mineflayer/pull/22) | `blast-furnace-smoker` | A blast furnace and a smoker get the furnace window calls, with their own name for the input slot |
+| [#23](https://github.com/Pix3lPirat3/mineflayer/pull/23) | `one-input-per-tick` | One input per tick, and a server correction replayed from its tick instead of setting the bot back to it. Builds on #7 |
+| [#24](https://github.com/Pix3lPirat3/mineflayer/pull/24) | `respawn-when-asked` | Says ready to respawn when the server searches for a spawn point, not only at the moment of death, which could leave the bot dead |
+| [#25](https://github.com/Pix3lPirat3/mineflayer/pull/25) | `dig-done-when-block-changes` | A dig is done when its block turns into water, not only air |
+| [#26](https://github.com/Pix3lPirat3/mineflayer/pull/26) | `stale-hotbar-answer` | A late answer naming the hotbar slot the bot has just left doesn't move it back there |
+| [#27](https://github.com/Pix3lPirat3/mineflayer/pull/27) | `stopped-dig-does-nothing-more` | A dig that was stopped does nothing more and leaves the next dig alone. Builds on #4 and #25 |
+| [#28](https://github.com/Pix3lPirat3/mineflayer/pull/28) | `stopped-dig-says-so` | A dig that is stopped says so at once, as on Java. Builds on #27 |
+| [#29](https://github.com/Pix3lPirat3/mineflayer/pull/29) | `dig-without-look` | `dig` asked for with `'ignore'` doesn't turn to the block first, as on Java. Builds on #28 |
+| [#30](https://github.com/Pix3lPirat3/mineflayer/pull/30) | `sprint-ends-with-forward` | Letting go of sprint while walking on ends the sprint on the server, by letting go of forward for one tick, as a player does. Builds on #23 |
+| [#31](https://github.com/Pix3lPirat3/mineflayer/pull/31) | `drop-chunks-outside-publisher` | Chunks outside the server's publisher area are unloaded, so a place the bot comes back to isn't read as it was left |
+| [#32](https://github.com/Pix3lPirat3/mineflayer/pull/32) | `dig-pace-per-tick` | A dig counts its break a tick at a time, at the speed the bot has in each tick, as the game's client does. Builds on #29. Until this fork's first tag, Mindcraft carried it in its patch |
+
+## Releases
+
+| Tag | Date | What changed |
+|---|---|---|
+| `v4.39.0-int.1` | 2026-12-20 | First tag of `integration`: replaces `pc26_3-combined` (Java, `5195f6a`) and `bedrock-combined` (Bedrock, `27682eb`) in one, and takes in #32 from Mindcraft's patch. Java gains the adapter (Bedrock-only code); Bedrock gains #4257 and #4262 |
+
+## Working Here
+
+- **Remotes:** `origin` is this fork, `upstream` is PrismarineJS/mineflayer, `pix` is Pix3lPirat3/mineflayer
+  (the adapter's branch, `feat/bedrock-edition-adapter`).
+- **Upstream moved:** `git fetch upstream`, `git push origin upstream/master:master`, then merge `master` (or the
+  new release tag) into `integration`. A row upstream has merged is marked "merged upstream" and taken out at the
+  next tag.
+- **The adapter moved:** `git fetch pix`, then merge `pix/feat/bedrock-edition-adapter` into `integration`, and
+  update its head in the row.
+- **A new fix:** branch `fix/<name>` from `upstream/master` with a test, then `git merge --no-ff fix/<name>` into
+  `integration` and add its row here in the same merge. Offer it upstream once a Mindcraft release has it. A fix
+  to the adapter goes the same way on `bedrock-fix/<name>` from `pix/feat/bedrock-edition-adapter`, offered to
+  Pix3lPirat3/mineflayer.
+- **Someone else's pull request:** `git fetch upstream pull/<n>/head:pr/<n>`, merge `pr/<n>` into `integration`,
+  add a row naming the head commit taken. If the pull request moves on, merge its new head.
+- **Release:** tag the `integration` tip `v<package version>-int.<n>` (annotated, never moved; `<n>` starts at 1 for each upstream version and counts up), add a row
+  under Releases, push the branch and the tag, then point Mindcraft's `package.json` at the tag.
+- **Testing:** no minecraft-data release has 26.3, so install with Mindcraft's `bedrock` pins as `overrides`
+  (minecraft-data, minecraft-protocol, prismarine-chunk, -physics, -registry, -block, bedrock-protocol), and
+  `--engine-strict=false` (bedrock-protocol asks for Node 24; Mindcraft runs Node 22). Then
+  `npx mocha --exit test/internalTest.js test/diggingDeathTest.js test/traceTest.js` (the fake-server tests, all
+  versions), `npx mocha --exit $(ls test/bedrock/*.test.js | grep -v lifecycle)` (`lifecycle.test.js` downloads
+  and starts a Bedrock server), and `npx standard`. `test/externalTest.js` needs real servers. Before any change
+  of ours: four `diggingDeathTest` tests (`bot.supportFeature is not a function`, the 26.3 dig code), the
+  trace test, and three to five of the scoreboard-on-login and teleport-rotation tests, which fail on different
+  versions each run (timing), fail; eight adapter tests (abilities, containers, `placeBlock` serialize) and four
+  lint errors in its files too. At the first tag: 1789 + 236 passing, the same failures.
+
+The system across all the forks is described in Mindcraft's `docs/library-forks.md`.
