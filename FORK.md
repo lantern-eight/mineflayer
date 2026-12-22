@@ -83,6 +83,7 @@ each from its own `bedrock-fix/*` branch here. All are open, but for the last ro
 | [#31](https://github.com/Pix3lPirat3/mineflayer/pull/31) | `drop-chunks-outside-publisher` | Chunks outside the server's publisher area are unloaded, so a place the bot comes back to isn't read as it was left |
 | [#32](https://github.com/Pix3lPirat3/mineflayer/pull/32) | `dig-pace-per-tick` | A dig counts its break a tick at a time, at the speed the bot has in each tick, as the game's client does. Builds on #29. Until this fork's first tag, Mindcraft carried it in its patch |
 | not offered yet | `place-again-as-stack-changes` | A placement the server refuses while a pickup is changing the held stack (its count sent with the click was behind the server's) is clicked again, once the stack has stood still and the body is clear of the cell, twice at most. A new plugin of the adapter's, `bedrock_plugins/place_again.js`, over the shared `placeBlock`; Java's placement only gains a `refused` mark on its error. Came in by merge |
+| not offered yet | `position-while-sneaking` | A sneaking player's position is read from a packet, and sent in one, at the feet + 1.62, as the server has it, not at the 1.27 its eyes come down to. The bot was lifted 0.35 by each of the server's answers, about one every 16 ticks of sneaking, and walked off the edges it sneaked at. Builds on #30 |
 
 ## Releases
 
@@ -90,6 +91,7 @@ each from its own `bedrock-fix/*` branch here. All are open, but for the last ro
 |---|---|---|
 | `v4.39.0-int.1` | 2026-12-20 | First tag of `integration`: replaces `pc26_3-combined` (Java, `5195f6a`) and `bedrock-combined` (Bedrock, `27682eb`) in one, and takes in #32 from Mindcraft's patch. Java gains the adapter (Bedrock-only code); Bedrock gains #4257 and #4262 |
 | `v4.39.0-int.2` | 2026-12-21 | Bedrock placement clicked again when a pickup changes the held stack (`bedrock-fix/place-again-as-stack-changes`). Nothing else: cut from `v4.39.0-int.1`, before the 26.4 work |
+| `v4.39.0-int.4` | 2026-12-21 | A sneaking Bedrock player is where the server has it (`bedrock-fix/position-while-sneaking`): it no longer rises 0.35 and walks off the edge it sneaks at. Nothing else: cut from `v4.39.0-int.2`, without the 26.4 work of `v4.39.0-int.3` |
 
 ## Working Here
 
