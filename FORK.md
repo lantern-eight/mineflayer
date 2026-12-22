@@ -133,6 +133,6 @@ each from its own `bedrock-fix/*` branch here. All are open. #1 to #31 were comm
   installs build native code: use a machine with CMake and a compiler, or a `node:22` container with them. At
   `v4.39.0-int.8`, all of it passes: 2155 offline (206 pending), 2 of 2 in `lifecycle`, 56 of 56 in `externalTest`
   on 26.4 and on 1.21.11, and no lint errors. Until then 20 or so failed, each for a reason of the test's own or
-  for the race #4177 fixes. `externalTest`'s `trade` failed once in five runs, on which villager it met.
+  for the race #4177 fixes. `externalTest`'s `trade` failed once in four runs, on which villager it met.
 
 The system across all the forks is described in Mindcraft's `docs/library-forks.md`.
