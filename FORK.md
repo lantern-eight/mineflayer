@@ -92,6 +92,7 @@ each from its own `bedrock-fix/*` branch here. All are open. #1 to #31 were comm
 | [#33](https://github.com/Pix3lPirat3/mineflayer/pull/33) | `position-while-sneaking` | A sneaking player's position is read from a packet, and sent in one, at the feet + 1.62, as the server has it, not at the 1.27 its eyes come down to. The bot was lifted 0.35 by each of the server's answers, about one every 16 ticks of sneaking, and walked off the edges it sneaked at. Builds on #30 |
 | [#35](https://github.com/Pix3lPirat3/mineflayer/pull/35) | `armor-over-armor` | `equip` puts armor on over the piece worn, as a swap: a place onto a taken slot was refused and taken for done. A refused change of what is worn is an error, and the inventory screen that `equip` and `unequip` open for a move is closed after it. Came in by merge |
 | Not offered yet | `find-blocks-by-section` | `findBlocks` goes by the palettes of the chunk sections, as on Java: it made every block of a cube round the bot, a million within 64 blocks, and held the bot still for 7 to 25 seconds. Came in by merge |
+| Not offered yet | `tests-follow-the-code` | A bot emits `connect` once its connection stands, as on Java. And three test files follow what the plugins do now: eight tests failed on any machine. Came in by merge |
 
 ## Releases
 
