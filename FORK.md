@@ -101,6 +101,7 @@ each from its own `bedrock-fix/*` branch here. All are open. #1 to #31 were comm
 | `v4.39.0-int.4` | 2026-12-21 | A sneaking Bedrock player is where the server has it (`bedrock-fix/position-while-sneaking`): it no longer rises 0.35 and walks off the edge it sneaks at. Nothing else: cut from `v4.39.0-int.2`, without the 26.4 work of `v4.39.0-int.3` |
 | `v4.39.0-int.5` | 2026-12-21 | The sneaking fix of `v4.39.0-int.4` on the 26.4 line, `v4.39.0-int.3`. Nothing else |
 | `v4.39.0-int.6` | 2026-12-22 | On Bedrock, armor goes on over armor (`bedrock-fix/armor-over-armor`): the server refused the move, and the bot took it as done with the inventory screen left open. Nothing else |
+| `v4.39.0-int.7` | 2026-12-22 | On Bedrock, `findBlocks` searches by chunk section (`bedrock-fix/find-blocks-by-section`): it held the bot still for seconds, and the server then broke nothing it dug. Nothing else |
 
 ## Working Here
 
