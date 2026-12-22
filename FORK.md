@@ -34,9 +34,9 @@ little on the Java side (it moves chat patterns and skin parsing into shared fil
 | The internal tests expect what #4263 does: from 26.3 a teleport answered by `teleport_confirm` alone and no swing after a use, and from 1.21.2 a teleport's velocity applied (the tests now send one) | Our fix `fix/264-internal-tests`, cut from `integration`: #4263 leaves `test/internalTest.js` untouched, and ours has the 26.3 cases | [VolmitSoftware/mineflayer#1](https://github.com/VolmitSoftware/mineflayer/pull/1) open, to the branch of [#4263](https://github.com/PrismarineJS/mineflayer/pull/4263): the same tests cut from its head as `offer/264-internal-tests` | Java | #4263 updates the tests, or a release does |
 | A respawn drops the bot's effects; the server sends again only the ones the player keeps | Our fix `fix/effects-end-on-respawn` | [#4262](https://github.com/PrismarineJS/mineflayer/pull/4262) open | both | A release has #4262 |
 | Plugins are in place before the server's first packet can be read, so none is lost: a bot whose `login` packet came at once missed it. With it, the internal test of a rotation after a queued teleport counts only the teleport's own answer | @u9g's PRs, head `bc6822f` (#4191, on top of #4177) | [#4177](https://github.com/PrismarineJS/mineflayer/pull/4177) and [#4191](https://github.com/PrismarineJS/mineflayer/pull/4191) open | both | A release has both |
-| The packet trace says where it goes on stderr, so the trace test can read its child's stdout | Our fix `fix/trace-test-stdout`, taken by `take/trace-test-stdout` | Not offered yet | tests only | A release has it |
+| The packet trace says where it goes on stderr, so the trace test can read its child's stdout | Our fix `fix/trace-test-stdout`, taken by `take/trace-test-stdout` | [#4282](https://github.com/PrismarineJS/mineflayer/pull/4282) open | tests only | A release has it |
 | The Bedrock Edition adapter: `createBot({ edition: 'bedrock' })` runs the same bot API over bedrock-protocol | Pix3lPirat3's `feat/bedrock-edition-adapter`, merged at its head `b24015a` | Not a pull request yet: [#4145](https://github.com/PrismarineJS/mineflayer/issues/4145) (issue, open) plans it in slices | Bedrock | mineflayer releases the adapter |
-| Our fixes to the adapter, #1 to #35 | `bedrock-fix/*`, table below | Pull requests to Pix3lPirat3's branch, all open | Bedrock | Each is merged into the adapter, and the adapter into a release |
+| Our fixes to the adapter, #1 to #37 | `bedrock-fix/*`, table below | Pull requests to Pix3lPirat3's branch, all open | Bedrock | Each is merged into the adapter, and the adapter into a release |
 
 Not here, on purpose: our [#4231](https://github.com/PrismarineJS/mineflayer/pull/4231) (`_syncWindow` waits
 for its own answer, `fix/sync-window-last-copy`) and [#4232](https://github.com/PrismarineJS/mineflayer/pull/4232)
@@ -91,8 +91,8 @@ each from its own `bedrock-fix/*` branch here. All are open. #1 to #31 were comm
 | [#34](https://github.com/Pix3lPirat3/mineflayer/pull/34) | `place-again-as-stack-changes` | A placement the server refuses while a pickup is changing the held stack (its count sent with the click was behind the server's) is clicked again, once the stack has stood still and the body is clear of the cell, twice at most. A new plugin of the adapter's, `bedrock_plugins/place_again.js`, over the shared `placeBlock`; Java's placement only gains a `refused` mark on its error. Came in by merge |
 | [#33](https://github.com/Pix3lPirat3/mineflayer/pull/33) | `position-while-sneaking` | A sneaking player's position is read from a packet, and sent in one, at the feet + 1.62, as the server has it, not at the 1.27 its eyes come down to. The bot was lifted 0.35 by each of the server's answers, about one every 16 ticks of sneaking, and walked off the edges it sneaked at. Builds on #30 |
 | [#35](https://github.com/Pix3lPirat3/mineflayer/pull/35) | `armor-over-armor` | `equip` puts armor on over the piece worn, as a swap: a place onto a taken slot was refused and taken for done. A refused change of what is worn is an error, and the inventory screen that `equip` and `unequip` open for a move is closed after it. Came in by merge |
-| Not offered yet | `find-blocks-by-section` | `findBlocks` goes by the palettes of the chunk sections, as on Java: it made every block of a cube round the bot, a million within 64 blocks, and held the bot still for 7 to 25 seconds. Came in by merge |
-| Not offered yet | `tests-follow-the-code` | A bot emits `connect` once its connection stands, as on Java. And three test files follow what the plugins do now: eight tests failed on any machine. Came in by merge |
+| [#36](https://github.com/Pix3lPirat3/mineflayer/pull/36) | `find-blocks-by-section` | `findBlocks` goes by the palettes of the chunk sections, as on Java: it made every block of a cube round the bot, a million within 64 blocks, and held the bot still for 7 to 25 seconds. Came in by merge |
+| [#37](https://github.com/Pix3lPirat3/mineflayer/pull/37) | `tests-follow-the-code` | A bot emits `connect` once its connection stands, as on Java. And three test files follow what the plugins do now: eight tests failed on any machine, and four lint errors. Came in by merge |
 
 ## Releases
 
@@ -105,6 +105,7 @@ each from its own `bedrock-fix/*` branch here. All are open. #1 to #31 were comm
 | `v4.39.0-int.5` | 2026-12-21 | The sneaking fix of `v4.39.0-int.4` on the 26.4 line, `v4.39.0-int.3`. Nothing else |
 | `v4.39.0-int.6` | 2026-12-22 | On Bedrock, armor goes on over armor (`bedrock-fix/armor-over-armor`): the server refused the move, and the bot took it as done with the inventory screen left open. Nothing else |
 | `v4.39.0-int.7` | 2026-12-22 | On Bedrock, `findBlocks` searches by chunk section (`bedrock-fix/find-blocks-by-section`): it held the bot still for seconds, and the server then broke nothing it dug. Nothing else |
+| `v4.39.0-int.8` | 2026-12-22 | No packet is lost as a bot connects (#4177), and a Bedrock bot emits `connect`. The rest is tests, all of which pass now, and lint |
 
 ## Working Here
 
@@ -128,10 +129,10 @@ each from its own `bedrock-fix/*` branch here. All are open. #1 to #31 were comm
   `--engine-strict=false` (bedrock-protocol asks for Node 24; Mindcraft runs Node 22). Then
   `npx mocha --exit test/internalTest.js test/diggingDeathTest.js test/traceTest.js` (the fake-server tests, all
   versions), `npx mocha --exit $(ls test/bedrock/*.test.js | grep -v lifecycle)` (`lifecycle.test.js` downloads
-  and starts a Bedrock server), and `npx standard`. `test/externalTest.js` needs real servers. Before any change
-  of ours: four `diggingDeathTest` tests (`bot.supportFeature is not a function`, the 26.3 dig code), the
-  trace test, and three to five of the scoreboard-on-login and teleport-rotation tests, which fail on different
-  versions each run (timing), fail; eight adapter tests (abilities, containers, `placeBlock` serialize) and four
-  lint errors in its files too. At the first tag: 1789 + 236 passing, the same failures.
+  and starts a Bedrock server), and `npx standard`. `test/externalTest.js` needs real servers. Its
+  installs build native code: use a machine with CMake and a compiler, or a `node:22` container with them. At
+  `v4.39.0-int.8`, all of it passes: 2155 offline (206 pending), 2 of 2 in `lifecycle`, 56 of 56 in `externalTest`
+  on 26.4 and on 1.21.11, and no lint errors. Until then 20 or so failed, each for a reason of the test's own or
+  for the race #4177 fixes. `externalTest`'s `trade` failed once in five runs, on which villager it met.
 
 The system across all the forks is described in Mindcraft's `docs/library-forks.md`.
