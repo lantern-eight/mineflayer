@@ -36,7 +36,7 @@ little on the Java side (it moves chat patterns and skin parsing into shared fil
 | Plugins are in place before the server's first packet can be read, so none is lost: a bot whose `login` packet came at once missed it. With it, the internal test of a rotation after a queued teleport counts only the teleport's own answer | @u9g's PRs, head `bc6822f` (#4191, on top of #4177) | [#4177](https://github.com/PrismarineJS/mineflayer/pull/4177) and [#4191](https://github.com/PrismarineJS/mineflayer/pull/4191) open | both | A release has both |
 | The packet trace says where it goes on stderr, so the trace test can read its child's stdout | Our fix `fix/trace-test-stdout`, taken by `take/trace-test-stdout` | [#4282](https://github.com/PrismarineJS/mineflayer/pull/4282) open | tests only | A release has it |
 | The Bedrock Edition adapter: `createBot({ edition: 'bedrock' })` runs the same bot API over bedrock-protocol | Pix3lPirat3's `feat/bedrock-edition-adapter`, merged at its head `b24015a` | Not a pull request yet: [#4145](https://github.com/PrismarineJS/mineflayer/issues/4145) (issue, open) plans it in slices | Bedrock | mineflayer releases the adapter |
-| Our fixes to the adapter, #1 to #37 and one not offered yet | `bedrock-fix/*`, table below | Pull requests to Pix3lPirat3's branch, all open; the last once a Mindcraft release has it | Bedrock | Each is merged into the adapter, and the adapter into a release |
+| Our fixes to the adapter, #1 to #37 and two not offered yet | `bedrock-fix/*`, table below | Pull requests to Pix3lPirat3's branch, all open; the last two once a Mindcraft release has them | Bedrock | Each is merged into the adapter, and the adapter into a release |
 
 Not here, on purpose: our [#4231](https://github.com/PrismarineJS/mineflayer/pull/4231) (`_syncWindow` waits
 for its own answer, `fix/sync-window-last-copy`) and [#4232](https://github.com/PrismarineJS/mineflayer/pull/4232)
@@ -94,6 +94,7 @@ each from its own `bedrock-fix/*` branch here. All are open. #1 to #31 were comm
 | [#36](https://github.com/Pix3lPirat3/mineflayer/pull/36) | `find-blocks-by-section` | `findBlocks` goes by the palettes of the chunk sections, as on Java: it made every block of a cube round the bot, a million within 64 blocks, and held the bot still for 7 to 25 seconds. Came in by merge |
 | [#37](https://github.com/Pix3lPirat3/mineflayer/pull/37) | `tests-follow-the-code` | A bot emits `connect` once its connection stands, as on Java. And three test files follow what the plugins do now: eight tests failed on any machine, and four lint errors. Came in by merge |
 | Not offered yet | `open-failure-heard` | `craft`, `smelt`, `openStation` and `openBlock` wait for `openContainer`, so a block that doesn't open fails the call with the reason. Left alone, it was an unhandled rejection, which ended the process. Came in by merge |
+| Not offered yet | `throw-out-of-window` | `transfer` and `moveSlotItem` to slot `-999`, and a click outside the window, throw the items on the ground, as on Java: from the bag, from what the bot wears and holds in the off-hand, and from the open container. The adapter sent the move to slot -999, which threw. `tossStack` waits for the server's answer, and a refused drop is an error. Builds on #18 and #35. Came in by merge |
 
 ## Releases
 
