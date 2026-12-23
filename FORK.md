@@ -107,6 +107,7 @@ each from its own `bedrock-fix/*` branch here. All are open. #1 to #31 were comm
 | `v4.39.0-int.6` | 2026-12-22 | On Bedrock, armor goes on over armor (`bedrock-fix/armor-over-armor`): the server refused the move, and the bot took it as done with the inventory screen left open. Nothing else |
 | `v4.39.0-int.7` | 2026-12-22 | On Bedrock, `findBlocks` searches by chunk section (`bedrock-fix/find-blocks-by-section`): it held the bot still for seconds, and the server then broke nothing it dug. Nothing else |
 | `v4.39.0-int.8` | 2026-12-22 | No packet is lost as a bot connects (#4177), and a Bedrock bot emits `connect`. The rest is tests, all of which pass now, and lint |
+| `v4.39.0-int.9` | 2026-12-23 | On Bedrock, a table, furnace or chest that doesn't open fails the call that wanted it (`bedrock-fix/open-failure-heard`): it was an unhandled rejection, which ended the process. Nothing else |
 
 ## Working Here
 
@@ -132,8 +133,8 @@ each from its own `bedrock-fix/*` branch here. All are open. #1 to #31 were comm
   versions), `npx mocha --exit $(ls test/bedrock/*.test.js | grep -v lifecycle)` (`lifecycle.test.js` downloads
   and starts a Bedrock server), and `npx standard`. `test/externalTest.js` needs real servers. Its
   installs build native code: use a machine with CMake and a compiler, or a `node:22` container with them. At
-  `v4.39.0-int.8`, all of it passes: 2155 offline (206 pending), 2 of 2 in `lifecycle`, 56 of 56 in `externalTest`
-  on 26.4 and on 1.21.11, and no lint errors. Until then 20 or so failed, each for a reason of the test's own or
+  `v4.39.0-int.9`, all of it passes: 2165 offline (206 pending; `test/gameplay26Test.js` among them), 2 of 2 in
+  `lifecycle`, and no lint errors; `externalTest` was last run at `v4.39.0-int.8`, 56 of 56 on 26.4 and on 1.21.11. Until then 20 or so failed, each for a reason of the test's own or
   for the race #4177 fixes. `externalTest`'s `trade` failed once in four runs, on which villager it met.
 
 The system across all the forks is described in Mindcraft's `docs/library-forks.md`.
