@@ -322,6 +322,23 @@ for (const supportedVersion of mineflayer.testedVersions) {
         })
       })
     }
+    if (supportedVersion === '1.20.4') {
+      it('stores entity attributes by the name the packet calls them, where it has no key', (done) => {
+        bot.once('entityAttributes', (entity) => {
+          assert.strictEqual(entity.attributes['minecraft:generic.movement_speed'].value, 0.1)
+          assert.strictEqual(entity.attributes[bot.registry.attributesByName.movementSpeed.resource].value, 0.1)
+          assert.ok(!('undefined' in entity.attributes))
+          done()
+        })
+        server.on('playerJoin', (client) => {
+          client.write('login', bot.test.generateLoginPacket())
+          client.write('entity_update_attributes', {
+            entityId: 0,
+            properties: [{ name: 'minecraft:generic.movement_speed', value: 0.1, modifiers: [] }]
+          })
+        })
+      })
+    }
     it('blockAt', (done) => {
       const pos = vec3(1, 65, 1)
       const goldId = bot.registry.blocksByName.gold_block.id
