@@ -96,6 +96,7 @@ each from its own `bedrock-fix/*` branch here. All are open. #1 to #31 were comm
 | Not offered yet | `open-failure-heard` | `craft`, `smelt`, `openStation` and `openBlock` wait for `openContainer`, so a block that doesn't open fails the call with the reason. Left alone, it was an unhandled rejection, which ended the process. Came in by merge |
 | [#38](https://github.com/Pix3lPirat3/mineflayer/pull/38) | `throw-out-of-window` | `transfer` and `moveSlotItem` to slot `-999`, and a click outside the window, throw the items on the ground, as on Java: from the bag, from what the bot wears and holds in the off-hand, and from the open container. The adapter sent the move to slot -999, which threw. `tossStack` waits for the server's answer, and a refused drop is an error. Builds on #18 and #35. Came in by merge |
 | Not offered yet | `tag-by-its-list` | A recipe's tag that the registry lists takes its members only. By the word in the name alone, a cake's `egg` was filled with leggings. Came in by merge |
+| Not offered yet | `craft-every-result` | A recipe with more than one result (a cake and its three buckets, a honey block and its four bottles) is crafted: each result is asked for by its number and taken. The server refused the craft with status 49. Holds #1. Came in by merge |
 
 ## Releases
 
