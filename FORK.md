@@ -143,7 +143,7 @@ each from its own `bedrock-fix/*` branch here. All are open. #1 to #31 were comm
   and starts a Bedrock server), and `npx standard`. `test/externalTest.js` needs real servers. Its
   installs build native code: use a machine with CMake and a compiler, or a `node:22` container with them. At
   `v4.39.0-int.9`, all of it passes: 2165 offline (206 pending; `test/gameplay26Test.js` among them), 2 of 2 in
-  `lifecycle`, and no lint errors; `externalTest` was last run at `v4.39.0-int.8`, 56 of 56 on 26.4 and on 1.21.11. `v4.39.0-int.10` adds the 12 of `test/bedrock/throw_out.test.js`. At `v4.39.0-int.12`: @N@ offline (@P@ pending), and no lint errors. Until then 20 or so failed, each for a reason of the test's own or
+  `lifecycle`, and no lint errors; `externalTest` was last run at `v4.39.0-int.8`, 56 of 56 on 26.4 and on 1.21.11. `v4.39.0-int.10` adds the 12 of `test/bedrock/throw_out.test.js`. At `v4.39.0-int.12`: 2192 offline (206 pending), and no lint errors. Until then 20 or so failed, each for a reason of the test's own or
   for the race #4177 fixes. `externalTest`'s `trade` failed once in four runs, on which villager it met.
 
 The system across all the forks is described in Mindcraft's `docs/library-forks.md`.
