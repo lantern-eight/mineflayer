@@ -35,8 +35,9 @@ little on the Java side (it moves chat patterns and skin parsing into shared fil
 | A respawn drops the bot's effects; the server sends again only the ones the player keeps | Our fix `fix/effects-end-on-respawn` | [#4262](https://github.com/PrismarineJS/mineflayer/pull/4262) open | both | A release has #4262 |
 | Plugins are in place before the server's first packet can be read, so none is lost: a bot whose `login` packet came at once missed it. With it, the internal test of a rotation after a queued teleport counts only the teleport's own answer | @u9g's PRs, head `bc6822f` (#4191, on top of #4177) | [#4177](https://github.com/PrismarineJS/mineflayer/pull/4177) and [#4191](https://github.com/PrismarineJS/mineflayer/pull/4191) open | both | A release has both |
 | The packet trace says where it goes on stderr, so the trace test can read its child's stdout | Our fix `fix/trace-test-stdout`, taken by `take/trace-test-stdout` | [#4282](https://github.com/PrismarineJS/mineflayer/pull/4282) open | tests only | A release has it |
+| An entity's attributes are kept by their registry name too (`minecraft:movement_speed` beside `generic.movement_speed`), which is what prismarine-physics looks up: until then a player's speed attribute was never found, and Speed, Slowness, Soul Speed and freezing changed nothing | @iiroak's PR, head `b026de38`, and our fix for its crash on joining 1.20.2 to 1.20.4 (`fix/attributes-by-registry-name`), taken by `take/attributes-by-registry-name` | [#3950](https://github.com/PrismarineJS/mineflayer/pull/3950) open; our fix to it not offered yet | Java | A release has both |
 | The Bedrock Edition adapter: `createBot({ edition: 'bedrock' })` runs the same bot API over bedrock-protocol | Pix3lPirat3's `feat/bedrock-edition-adapter`, merged at its head `b24015a` | Not a pull request yet: [#4145](https://github.com/PrismarineJS/mineflayer/issues/4145) (issue, open) plans it in slices | Bedrock | mineflayer releases the adapter |
-| Our fixes to the adapter, #1 to #38 and one not offered yet | `bedrock-fix/*`, table below | Pull requests to Pix3lPirat3's branch, all open; the last once a Mindcraft release has it | Bedrock | Each is merged into the adapter, and the adapter into a release |
+| Our fixes to the adapter, #1 to #38 and five not offered yet | `bedrock-fix/*`, table below | Pull requests to Pix3lPirat3's branch, all open; the others once a Mindcraft release has them | Bedrock | Each is merged into the adapter, and the adapter into a release |
 
 Not here, on purpose: our [#4231](https://github.com/PrismarineJS/mineflayer/pull/4231) (`_syncWindow` waits
 for its own answer, `fix/sync-window-last-copy`) and [#4232](https://github.com/PrismarineJS/mineflayer/pull/4232)
@@ -115,6 +116,7 @@ each from its own `bedrock-fix/*` branch here. All are open. #1 to #31 were comm
 | `v4.39.0-int.9` | 2026-12-23 | On Bedrock, a table, furnace or chest that doesn't open fails the call that wanted it (`bedrock-fix/open-failure-heard`): it was an unhandled rejection, which ended the process. Nothing else |
 | `v4.39.0-int.10` | 2026-12-23 | On Bedrock, items moved or clicked out of a window (slot `-999`) are thrown on the ground, worn ones and those in an open chest too, and a drop the server refuses is an error (`bedrock-fix/throw-out-of-window`). Nothing else |
 | `v4.39.0-int.11` | 2026-12-24 | On Bedrock: a listed tag takes its members only, a recipe with two results is crafted, `unequip` empties the off-hand, and a pillar's first block goes in. Nothing else |
+| `v4.39.0-int.12` | 2026-12-24 | A player's speed attribute is found by the physics (#3950). Goes with prismarine-physics `v1.11.1-int.5`, without which a sprint's modifier counts twice. Nothing else |
 
 ## Working Here
 
@@ -141,7 +143,7 @@ each from its own `bedrock-fix/*` branch here. All are open. #1 to #31 were comm
   and starts a Bedrock server), and `npx standard`. `test/externalTest.js` needs real servers. Its
   installs build native code: use a machine with CMake and a compiler, or a `node:22` container with them. At
   `v4.39.0-int.9`, all of it passes: 2165 offline (206 pending; `test/gameplay26Test.js` among them), 2 of 2 in
-  `lifecycle`, and no lint errors; `externalTest` was last run at `v4.39.0-int.8`, 56 of 56 on 26.4 and on 1.21.11. `v4.39.0-int.10` adds the 12 of `test/bedrock/throw_out.test.js`. At `v4.39.0-int.11`: 2190 offline (206 pending), and no lint errors. Until then 20 or so failed, each for a reason of the test's own or
+  `lifecycle`, and no lint errors; `externalTest` was last run at `v4.39.0-int.8`, 56 of 56 on 26.4 and on 1.21.11. `v4.39.0-int.10` adds the 12 of `test/bedrock/throw_out.test.js`. At `v4.39.0-int.12`: @N@ offline (@P@ pending), and no lint errors. Until then 20 or so failed, each for a reason of the test's own or
   for the race #4177 fixes. `externalTest`'s `trade` failed once in four runs, on which villager it met.
 
 The system across all the forks is described in Mindcraft's `docs/library-forks.md`.
