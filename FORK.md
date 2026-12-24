@@ -98,6 +98,7 @@ each from its own `bedrock-fix/*` branch here. All are open. #1 to #31 were comm
 | Not offered yet | `tag-by-its-list` | A recipe's tag that the registry lists takes its members only. By the word in the name alone, a cake's `egg` was filled with leggings. Came in by merge |
 | Not offered yet | `craft-every-result` | A recipe with more than one result (a cake and its three buckets, a honey block and its four bottles) is crafted: each result is asked for by its number and taken. The server refused the craft with status 49. Holds #1. Came in by merge |
 | Not offered yet | `unequip-off-hand` | `unequip` empties the off-hand: the request names slot 1, as the server numbers it, where it named slot 0 and was refused. Came in by merge |
+| Not offered yet | `place-once-clear` | `placeBlock` under a bot that jumps clicks once the body is clear of the cell. The turn to look down outlasted the jump, and the server refused the first block of every pillar. Came in by merge |
 
 ## Releases
 
@@ -113,6 +114,7 @@ each from its own `bedrock-fix/*` branch here. All are open. #1 to #31 were comm
 | `v4.39.0-int.8` | 2026-12-22 | No packet is lost as a bot connects (#4177), and a Bedrock bot emits `connect`. The rest is tests, all of which pass now, and lint |
 | `v4.39.0-int.9` | 2026-12-23 | On Bedrock, a table, furnace or chest that doesn't open fails the call that wanted it (`bedrock-fix/open-failure-heard`): it was an unhandled rejection, which ended the process. Nothing else |
 | `v4.39.0-int.10` | 2026-12-23 | On Bedrock, items moved or clicked out of a window (slot `-999`) are thrown on the ground, worn ones and those in an open chest too, and a drop the server refuses is an error (`bedrock-fix/throw-out-of-window`). Nothing else |
+| `v4.39.0-int.11` | 2026-12-24 | On Bedrock: a listed tag takes its members only, a recipe with two results is crafted, `unequip` empties the off-hand, and a pillar's first block goes in. Nothing else |
 
 ## Working Here
 
