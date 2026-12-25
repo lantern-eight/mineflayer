@@ -100,6 +100,7 @@ each from its own `bedrock-fix/*` branch here. All are open. #1 to #31 were comm
 | [#41](https://github.com/Pix3lPirat3/mineflayer/pull/41) | `craft-every-result` | A recipe with more than one result (a cake and its three buckets, a honey block and its four bottles) is crafted: each result is asked for by its number and taken. The server refused the craft with status 49. Holds #1. Came in by merge |
 | [#42](https://github.com/Pix3lPirat3/mineflayer/pull/42) | `unequip-off-hand` | `unequip` empties the off-hand: the request names slot 1, as the server numbers it, where it named slot 0 and was refused. Came in by merge |
 | [#43](https://github.com/Pix3lPirat3/mineflayer/pull/43) | `place-once-clear` | `placeBlock` under a bot that jumps clicks once the body is clear of the cell. The turn to look down outlasted the jump, and the server refused the first block of every pillar. Came in by merge |
+| Not offered yet | `craft-empties-grid` | A craft leaves nothing in the crafting grid, and one begins by taking back what is there. The server keeps a grid's contents when its screen closes and when the player dies, so a craft that failed after placing its ingredients (no slot for the result, a screen closed partway, a death) had every later craft in that grid refused with status 50 until the bot joined again. The room for the result is checked before anything is placed, a result joins a stack of its kind that has room, and a craft the server never answers fails instead of hanging. Builds on #20, #39, #40 and #41. Came in by merge |
 
 ## Releases
 
