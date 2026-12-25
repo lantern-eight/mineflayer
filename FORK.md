@@ -121,6 +121,7 @@ each from its own `bedrock-fix/*` branch here. All are open. #1 to #31 were comm
 | `v4.39.0-int.11` | 2026-12-24 | On Bedrock: a listed tag takes its members only, a recipe with two results is crafted, `unequip` empties the off-hand, and a pillar's first block goes in. Nothing else |
 | `v4.39.0-int.12` | 2026-12-24 | A player's speed attribute is found by the physics (#3950). Goes with prismarine-physics `v1.11.1-int.5`, without which a sprint's modifier counts twice. Nothing else |
 | `v4.39.0-int.13` | 2026-12-25 | On Bedrock, a craft that fails or is stopped leaves nothing in the crafting grid, and the next one takes back what is there (`bedrock-fix/craft-empties-grid`): one craft with a full inventory had every later one refused. On Java, a craft whose table closes ends at once, not after 20 seconds (`fix/sync-ends-with-window`). Nothing else |
+| `v4.39.0-int.14` | 2026-12-25 | On Java, a craft whose window closes ends there (`fix/clicks-end-with-window`): it could loop until the process was out of memory. Nothing else |
 
 ## Working Here
 
@@ -147,7 +148,7 @@ each from its own `bedrock-fix/*` branch here. All are open. #1 to #31 were comm
   and starts a Bedrock server), and `npx standard`. `test/externalTest.js` needs real servers. Its
   installs build native code: use a machine with CMake and a compiler, or a `node:22` container with them. At
   `v4.39.0-int.9`, all of it passes: 2165 offline (206 pending; `test/gameplay26Test.js` among them), 2 of 2 in
-  `lifecycle`, and no lint errors; `externalTest` was last run at `v4.39.0-int.8`, 56 of 56 on 26.4 and on 1.21.11. `v4.39.0-int.10` adds the 12 of `test/bedrock/throw_out.test.js`. At `v4.39.0-int.12`: 2192 offline (206 pending), and no lint errors. At `v4.39.0-int.13`: 2231 offline (215 pending), 2 of 2 in `lifecycle`, `externalTest` 56 of 56 on 26.4 and on 1.21.11, and no lint errors. Until then 20 or so failed, each for a reason of the test's own or
+  `lifecycle`, and no lint errors; `externalTest` was last run at `v4.39.0-int.8`, 56 of 56 on 26.4 and on 1.21.11. `v4.39.0-int.10` adds the 12 of `test/bedrock/throw_out.test.js`. At `v4.39.0-int.12`: 2192 offline (206 pending), and no lint errors. At `v4.39.0-int.13`: 2231 offline (215 pending), 2 of 2 in `lifecycle`, `externalTest` 56 of 56 on 26.4 and on 1.21.11, and no lint errors. `v4.39.0-int.14`, tested the same way: 2282 offline (224 pending), and the rest as before it. Until then 20 or so failed, each for a reason of the test's own or
   for the race #4177 fixes. `externalTest`'s `trade` failed once in four runs, on which villager it met.
 
 The system across all the forks is described in Mindcraft's `docs/library-forks.md`.
