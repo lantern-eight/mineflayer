@@ -643,6 +643,30 @@ for (const supportedVersion of mineflayer.testedVersions) {
           })
         })
       })
+      it('a look is over once the server has been told of the whole turn, up and down too', async () => {
+        const client = (await once(server, 'playerJoin'))[0]
+        await client.write('login', bot.test.generateLoginPacket())
+        const chunk = bot.test.buildChunk()
+        chunk.setBlockType(pos, goldId)
+        await client.write('map_chunk', generateChunkPacket(chunk))
+        await once(bot, 'chunkColumnLoad')
+        const landed = once(bot, 'forcedMove')
+        await client.write('position', { x: pos.x + 0.5, y: pos.y + 1, z: pos.z + 0.5, dx: 0, dy: 0, dz: 0, pitch: 0, yaw: 0, teleportId: 1, flags: bot.supportFeature('positionPacketHasBitflags') ? {} : 0 })
+        await landed
+        await bot.waitForTicks(5)
+        // The bot's own writes, in the order it makes them: what the server knows when bot.look comes back.
+        const sent = []
+        const write = bot._client.write
+        bot._client.write = function (name, params) {
+          if (name === 'look' || name === 'position_look') sent.push(params.pitch)
+          return write.call(this, name, params)
+        }
+        for (const [yaw, pitch] of [[bot.entity.yaw, -1.4], [bot.entity.yaw + 0.05, 1.2]]) {
+          await bot.look(yaw, pitch)
+          const told = sent.at(-1) ?? 0
+          assert.ok(Math.abs(told + pitch * 180 / Math.PI) < 0.5, `looked to ${(-pitch * 180 / Math.PI).toFixed(1)} degrees down, the server was told ${told.toFixed(1)}`)
+        }
+      })
       it('answers a teleport airborne and then reports the standing flag it had while physics is disabled', async function () {
         const client = (await once(server, 'playerJoin'))[0]
         await client.write('login', bot.test.generateLoginPacket())
