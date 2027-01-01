@@ -2157,6 +2157,54 @@ for (const supportedVersion of mineflayer.testedVersions) {
           }
         })
       })
+
+      it('holds slot 0 after a respawn and tells the server', (done) => {
+        server.on('playerJoin', async (client) => {
+          try {
+            const sent = collectHeldItemSlots(client)
+            const changes = []
+            bot.on('heldItemChanged', () => changes.push(bot.quickBarSlot))
+            client.write('login', bot.test.generateLoginPacket())
+            client.write('held_item_slot', { slot: 0 })
+            await sleep(300)
+            bot.setQuickBarSlot(3)
+            let slotAtRespawn = null
+            bot.once('respawn', () => { slotAtRespawn = bot.quickBarSlot })
+            client.write('respawn', bot.test.generateRespawnPacket())
+            await sleep(300)
+            assert.strictEqual(slotAtRespawn, 0)
+            assert.strictEqual(bot.quickBarSlot, 0)
+            assert.deepStrictEqual(sent, [3, 0])
+            assert.deepStrictEqual(changes.slice(-2), [3, 0])
+            bot.setQuickBarSlot(3)
+            await sleep(300)
+            assert.deepStrictEqual(sent, [3, 0, 3])
+            done()
+          } catch (err) {
+            done(err)
+          }
+        })
+      })
+
+      it('holds the slot the server names after a respawn, as on a dimension change', (done) => {
+        server.on('playerJoin', async (client) => {
+          try {
+            const sent = collectHeldItemSlots(client)
+            client.write('login', bot.test.generateLoginPacket())
+            client.write('held_item_slot', { slot: 0 })
+            await sleep(300)
+            bot.setQuickBarSlot(3)
+            client.write('respawn', bot.test.generateRespawnPacket())
+            client.write('held_item_slot', { slot: 3 })
+            await sleep(300)
+            assert.strictEqual(bot.quickBarSlot, 3)
+            assert.strictEqual(sent.at(-1), 3)
+            done()
+          } catch (err) {
+            done(err)
+          }
+        })
+      })
     })
 
     describe('generic place', () => {
