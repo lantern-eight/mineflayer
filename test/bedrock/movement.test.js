@@ -53,6 +53,7 @@ for (const version of bedrockTestedVersions) {
 
     it('the auth-input tick carries the move_vector and input flags for the active controls, and serializes', function () {
       const { bot, sent } = makeBot(version)
+      bot.entity.velocity = new Vec3(0, 0, 0.1) // on its way: from a standstill the sprint is asked for a tick later
       bot.setControlState('forward', true)
       bot.setControlState('sprint', true)
       bot.emit('spawn') // starts the input loop; send() runs once synchronously
@@ -105,6 +106,52 @@ for (const version of bedrockTestedVersions) {
         global.setInterval = realSetInterval
         bot._client.emit('close')
       }
+    })
+
+    // Runs a walking bot a tick at a time, on a clock of the test's. tick(...keys) holds those keys and no others, and returns
+    // the controls the bot's own step was taken with and the flags the server was sent.
+    function steppedBot (run) {
+      const bot = makeWalkingBot(version)
+      const realNow = Date.now
+      const realSetInterval = global.setInterval
+      let now = realNow()
+      let send = null
+      let packet = null
+      let controls = null
+      bot._client.queue = (name, params) => { if (name === 'player_auth_input') packet = params }
+      Date.now = () => now
+      global.setInterval = (fn) => { send = fn; return { unref () {} } }
+      const simulatePlayer = bot.physics.simulatePlayer
+      bot.physics.simulatePlayer = (state, world) => { controls = state.control; return simulatePlayer(state, world) }
+      try {
+        bot.emit('spawn') // the first send runs at once
+        run(bot, (...keys) => {
+          for (const key of Object.keys(bot.controlState)) bot.setControlState(key, keys.includes(key))
+          now += 50
+          send()
+          const flags = packet.input_data
+          return { controls, flags: Array.isArray(flags) ? flags : Object.keys(flags).filter(k => flags[k]) }
+        })
+      } finally {
+        Date.now = realNow
+        global.setInterval = realSetInterval
+        bot._client.emit('close')
+      }
+    }
+
+    it('asks for a sprint from a standstill on the tick after the bot sets off', function () {
+      // A Bedrock Dedicated Server (1.26.60) starts a sprint late when the player hardly moved on the tick before, by less
+      // than a bot can know of. The physics says under what speed that is.
+      steppedBot((bot, tick) => {
+        bot.physics.sprintStartSpeed = 3e-5
+        for (let i = 0; i < 3; i++) tick()
+        const sprints = ({ controls, flags }) => [controls.sprint, flags.includes('start_sprinting'), flags.includes('sprinting')]
+        assert.deepStrictEqual(sprints(tick('forward', 'sprint')), [false, false, false], 'it sets off')
+        assert.deepStrictEqual(sprints(tick('forward', 'sprint')), [true, true, true], 'it sprints')
+        assert.deepStrictEqual(sprints(tick('forward', 'sprint')), [true, false, true], 'it sprints on')
+        tick()
+        assert.deepStrictEqual(sprints(tick('forward', 'sprint')), [true, true, true], 'moving still, it sprints at once')
+      })
     })
 
     it('applies correct_player_move_prediction to bot.entity.position (feet from eye level)', function () {
