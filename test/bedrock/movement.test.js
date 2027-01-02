@@ -71,6 +71,7 @@ for (const version of bedrockTestedVersions) {
 
     it('the auth-input tick carries the move_vector and input flags for the active controls, and serializes', function () {
       const { bot, sent } = makeBot(version)
+      bot.entity.velocity = new Vec3(0, 0, 0.1) // on its way: from a standstill the sprint is asked for a tick later
       bot.setControlState('forward', true)
       bot.setControlState('sprint', true)
       bot.emit('spawn') // starts the input loop; send() runs once synchronously
@@ -183,6 +184,21 @@ for (const version of bedrockTestedVersions) {
         assert.ok(controls.forward && !controls.sneak && flags.includes('stop_sneaking'))
         assert.strictEqual(tick('forward').controls.standsUp, undefined)
         assert.ok(!('standsUp' in bot.controlState), 'it is no key of the bot')
+      })
+    })
+
+    it('asks for a sprint from a standstill on the tick after the bot sets off', function () {
+      // A Bedrock Dedicated Server (1.26.60) starts a sprint late when the player hardly moved on the tick before, by less
+      // than a bot can know of. The physics says under what speed that is.
+      steppedBot((bot, tick) => {
+        bot.physics.sprintStartSpeed = 3e-5
+        for (let i = 0; i < 3; i++) tick()
+        const sprints = ({ controls, flags }) => [controls.sprint, flags.includes('start_sprinting'), flags.includes('sprinting')]
+        assert.deepStrictEqual(sprints(tick('forward', 'sprint')), [false, false, false], 'it sets off')
+        assert.deepStrictEqual(sprints(tick('forward', 'sprint')), [true, true, true], 'it sprints')
+        assert.deepStrictEqual(sprints(tick('forward', 'sprint')), [true, false, true], 'it sprints on')
+        tick()
+        assert.deepStrictEqual(sprints(tick('forward', 'sprint')), [true, true, true], 'moving still, it sprints at once')
       })
     })
 

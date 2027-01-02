@@ -109,6 +109,7 @@ each from its own `bedrock-fix/*` branch here. All are open. #1 to #31 were comm
 | [#46](https://github.com/Pix3lPirat3/mineflayer/pull/46) | `bed-refusal-heard` | `sleep` starts its wait for the server after the click on the bed. A click that failed left the wait to fail with nobody listening: an unhandled rejection, which ended the process. Came in by merge |
 | Not offered yet | `dig-speed-by-the-eyes` | Water slows a dig only with the eyes under it, as on Java. A bot afloat with its head out took a dig for five times as long as the server did, and dug on at nothing once the block was broken. Came in by merge |
 | Not offered yet | `stands-up-a-tick-late` | The bot's own step for the tick it stands up on carries `standsUp`, which prismarine-physics reads: the server moves the player at sneaking speed for that tick, and the bot got a tenth of a block ahead of it each time. Goes with prismarine-physics `v1.11.1-int.7`. Builds on #30. Came in by merge |
+| Not offered yet | `sprint-after-setting-off` | A sprint from a standstill is asked for on the tick after the bot sets off. The server starts one a tick late when the player hardly moved on the tick before, which the bot can't know, and a jump on that tick came down a third of a block short. What counts as a standstill is `sprintStartSpeed` of prismarine-physics `v1.11.1-int.7`. Builds on #30. Came in by merge |
 
 ## Releases
 
