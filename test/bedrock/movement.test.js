@@ -143,6 +143,49 @@ for (const version of bedrockTestedVersions) {
       })
     })
 
+    // Runs a walking bot a tick at a time, on a clock of the test's. tick(...keys) holds those keys and no others, and returns
+    // the controls the bot's own step was taken with and the flags the server was sent.
+    function steppedBot (run) {
+      const bot = makeWalkingBot(version)
+      const realNow = Date.now
+      const realSetInterval = global.setInterval
+      let now = realNow()
+      let send = null
+      let packet = null
+      let controls = null
+      bot._client.queue = (name, params) => { if (name === 'player_auth_input') packet = params }
+      Date.now = () => now
+      global.setInterval = (fn) => { send = fn; return { unref () {} } }
+      const simulatePlayer = bot.physics.simulatePlayer
+      bot.physics.simulatePlayer = (state, world) => { controls = state.control; return simulatePlayer(state, world) }
+      try {
+        bot.emit('spawn') // the first send runs at once
+        run(bot, (...keys) => {
+          for (const key of Object.keys(bot.controlState)) bot.setControlState(key, keys.includes(key))
+          now += 50
+          send()
+          const flags = packet.input_data
+          return { controls, flags: Array.isArray(flags) ? flags : Object.keys(flags).filter(k => flags[k]) }
+        })
+      } finally {
+        Date.now = realNow
+        global.setInterval = realSetInterval
+        bot._client.emit('close')
+      }
+    }
+
+    it('tells the physics of the tick the bot stands up on, and of no other', function () {
+      // A Bedrock Dedicated Server (1.26.60) still moves the player at sneaking speed on that tick.
+      steppedBot((bot, tick) => {
+        for (let i = 0; i < 3; i++) assert.strictEqual(tick('sneak').controls.standsUp, undefined)
+        const { controls, flags } = tick('forward')
+        assert.strictEqual(controls.standsUp, true)
+        assert.ok(controls.forward && !controls.sneak && flags.includes('stop_sneaking'))
+        assert.strictEqual(tick('forward').controls.standsUp, undefined)
+        assert.ok(!('standsUp' in bot.controlState), 'it is no key of the bot')
+      })
+    })
+
     it('applies correct_player_move_prediction to bot.entity.position (feet from eye level)', function () {
       const { bot } = makeBot(version)
       bot._client.emit('correct_player_move_prediction', { position: { x: 10, y: 65.62, z: -4 } })
